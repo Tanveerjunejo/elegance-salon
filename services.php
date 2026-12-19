@@ -1,0 +1,7 @@
+<?php $pageTitle='Our Services'; require 'includes/header.php'; require 'includes/data.php'; require 'includes/banner.php'; ?>
+<?php $catId=(int)($_GET['cat']??0); $cats=$pdo->query("SELECT id,name FROM categories WHERE gender='women' ORDER BY name")->fetchAll(); $q=$pdo->prepare("SELECT s.*,c.name cat FROM services s JOIN categories c ON c.id=s.category_id WHERE s.is_available=1 AND c.gender='women'".($catId?' AND c.id=?':'').' ORDER BY c.name,s.name'); $q->execute($catId?[$catId]:[]); $rows=$q->fetchAll(); ?>
+<div class="container pt-5 text-center"><div class="btn-group flex-wrap"><a class="btn <?= !$catId?'btn-rose':'btn-line' ?>" href="services.php">All</a><?php foreach($cats as $c): ?><a class="btn <?= $catId===(int)$c['id']?'btn-rose':'btn-line' ?>" href="services.php?cat=<?= (int)$c['id'] ?>"><?= e($c['name']) ?></a><?php endforeach; ?></div></div>
+<section class="sec"><div class="container"><div class="row g-4"><?php foreach($rows as $i=>$s): ?>
+ <div class="col-sm-6 col-lg-4"><a class="card-s zoom d-block" href="service-details.php?id=<?= $s['id'] ?>"><div class="pic"><?= img($s['image']?:'service'.(($i%6)+1).'.jpg',$s['name']) ?></div>
+ <div class="body"><span class="meta"><?= e($s['cat']) ?></span><h4 class="mt-1"><?= e($s['name']) ?></h4><p class="small"><?= e($s['description']) ?></p><span class="price">Rs <?= number_format($s['price']) ?></span> &middot; <?= (int)$s['duration_min'] ?> min<br><span class="more">View Details</span></div></a></div><?php endforeach; ?></div></div></section>
+<?php require 'includes/footer.php'; ?>

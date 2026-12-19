@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime storage artifacts (logs, sessions, SQL backups)
+storage/*.log
+storage/sess_*
+storage/backups/*.sql
+storage/.seeded_v2
+
+# Archives & OS artifacts
+*.zip
+*.rar
+.DS_Store
+Thumbs.db

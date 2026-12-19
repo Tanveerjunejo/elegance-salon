@@ -1,0 +1,3 @@
+<?php $pageTitle='FAQ'; require 'includes/header.php'; require 'includes/data.php'; require 'includes/banner.php'; ?>
+<section class="sec faq"><div class="container" style="max-width:820px"><div class="accordion" id="fq"><?php foreach($faqs as $i=>$f): ?><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button <?= $i?'collapsed':'' ?>" data-bs-toggle="collapse" data-bs-target="#q<?= $i ?>"><?= $f[0] ?></button></h2><div id="q<?= $i ?>" class="accordion-collapse collapse <?= $i?'':'show' ?>" data-bs-parent="#fq"><div class="accordion-body"><?= $f[1] ?></div></div></div><?php endforeach; ?></div></div></section>
+<?php require 'includes/footer.php'; ?>

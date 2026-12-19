@@ -1,0 +1,3 @@
+<?php $pageTitle='Pricing & Packages'; require 'includes/header.php'; require 'includes/banner.php'; $pk=$pdo->query('SELECT * FROM packages ORDER BY sort_order')->fetchAll(); ?>
+<section class="sec"><div class="container"><div class="row g-4 align-items-center justify-content-center"><?php foreach($pk as $p): ?><div class="col-md-6 col-lg-4"><div class="plan <?= $p['is_featured']?'feat-p':'' ?>"><h3><?= e($p['name']) ?></h3><div class="amt">Rs <?= number_format($p['price']) ?></div><ul><?php foreach(preg_split('~\R~',$p['features']) as $li) if(trim($li)!=='') echo '<li>'.e($li).'</li>'; ?></ul><a class="btn btn-rose" href="book.php">Book Now</a></div></div><?php endforeach; ?></div></div></section>
+<?php require 'includes/footer.php'; ?>

@@ -1,0 +1,3 @@
+<?php $pageTitle='Blog'; require 'includes/header.php'; require 'includes/banner.php'; $posts=$pdo->query('SELECT * FROM blog_posts ORDER BY published_at DESC LIMIT 3')->fetchAll(); ?>
+<section class="sec"><div class="container"><div class="row g-4"><?php foreach($posts as $i=>$b): ?><div class="col-md-4"><a href="blog-details.php?id=<?= $b['id'] ?>" class="card-s zoom d-block"><div class="pic"><?= img($b['image']?:'b'.(($i%3)+1).'.jpg',$b['title']) ?></div><div class="body"><span class="meta"><?= e($b['category']) ?> &middot; <?= date('d M Y',strtotime($b['published_at'])) ?></span><h4 class="mt-2"><?= e($b['title']) ?></h4><span class="more">Read More</span></div></a></div><?php endforeach; ?></div></div></section>
+<?php require 'includes/footer.php'; ?>
